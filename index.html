@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power Tech Controls | Industrial Automation Chennai</title>
+<meta name="description" content="Power Tech Controls — Chennai's #1 industrial automation company. PLC, SCADA, Control Panels, IoT. Est. 2003.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* LIGHT & PREMIUM PALETTE */
+  --white: #ffffff;
+  --off-white: #f8fafc;
+  --dark: #f1f5f9;
+  --mid: #cbd5e1;
+  --steel: #141314;
+  --smoke: #262729;
+  --silver: #334155;
+  --light: #1e293b;
+  --off-black: #9c8f51;
+  --black: #19e606;
+  
+  /* SOPHISTICATED ACCENTS (EMERALD TECH GREEN) */
+  --orange: #f306a4;
+  --ob: #34d399;
+  --od: #047857;
+  
+  --teal: #0284c7;
+  --blue: #3b82f6;
+  --green: #10b981;
+  --f-head: 'Bebas Neue', sans-serif;
+  --f-mono: 'Space Mono', monospace;
+  --f-body: 'DM Sans', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+body { background-color: var(--white); color: var(--off-black); font-family: var(--f-body); overflow-x: hidden; cursor: none; line-height: 1.6; }
+a, button { cursor: none; }
+
+/* --- HERO ANIMATED REAL IMAGE STYLES --- */
+.hero-image-container {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  height: 520px;
+  border: 1px solid var(--mid);
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(171, 5, 221, 0.08);
+  background-color: var(--dark);
+  border-radius: 8px;
+}
+
+/* Carousel slides */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease-in-out, transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+  transform: scale(1.04);
+}
+.hero-slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.45) brightness(1.0) contrast(1.05);
+  transition: filter 0.5s ease;
+}
+.hero-image-container:hover .hero-slide.active img {
+  filter: saturate(1.2) brightness(1.0) contrast(1.1);
+}
+
+/* Carousel dots */
+.hero-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+.hero-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.35);
+  border: 1px solid rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.hero-dot.active {
+  background: var(--orange);
+  box-shadow: 0 0 8px var(--orange);
+  width: 20px;
+  border-radius: 3px;
+}
+
+/* Caption overlay */
+.hero-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px 20px 38px;
+  background: linear-gradient(to top, rgba(15,23,42,0.7) 0%, transparent 100%);
+  z-index: 5;
+  pointer-events: none;
+}
+.hero-caption-text {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: all 0.5s ease;
+}
+.hero-slide.active ~ .hero-caption .hero-caption-text,
+.hero-caption-text.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-tech-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(16, 185, 129, 0.08) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(16, 185, 129, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  animation: overlayPulse 3s ease-in-out infinite alternate;
+  z-index: 4;
+}
+
+.hero-laser-scanner {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--orange), var(--ob), var(--orange), transparent);
+  box-shadow: 0 0 12px var(--orange), 0 0 4px rgba(255, 255, 255, 0.8);
+  pointer-events: none;
+  animation: laserScanLoop 4.5s linear infinite;
+  z-index: 6;
+}
+
+.hud-frame-bounds {
+  position: absolute;
+  inset: 16px;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  pointer-events: none;
+  z-index: 7;
+}
+.hud-frame-bounds::before, .hud-frame-bounds::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: var(--orange);
+  border-style: solid;
+}
+.hud-frame-bounds::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.hud-frame-bounds::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+/* HUD corner animated rings */
+.hud-ping {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  z-index: 8;
+}
+.hud-ping-dot {
+  position: absolute;
+  inset: 12px;
+  background: var(--orange);
+  border-radius: 50%;
+}
+.hud-ping-ring {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--orange);
+  border-radius: 50%;
+  animation: pingRing 2s ease-out infinite;
+  opacity: 0;
+}
+.hud-ping-ring:nth-child(2) { animation-delay: 0.7s; }
+@keyframes pingRing {
+  0% { transform: scale(0.4); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+/* Status label */
+.hud-status {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--ob);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hud-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--orange);
+  border-radius: 50%;
+  animation: statusBlink 1.6s ease-in-out infinite;
+}
+@keyframes statusBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+@keyframes overlayPulse {
+  0% { opacity: 0.4; }
+  100% { opacity: 0.8; }
+}
+@keyframes laserScanLoop {
+  0% { top: 0%; }
+  50% { top: 100%; }
+  100% { top: 0%; }
+}
+
+/* CURSOR */
+#cur { position: fixed; width: 8px; height: 8px; background: var(--orange); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); transition: transform .1s, background .3s, width .3s, height .3s; }
+#cur.g { width: 40px; height: 40px; background: rgba(16, 185, 129, 0.1); border: 1px solid var(--orange); transform: translate(-50%, -50%) scale(1.2); }
+
+/* LAYOUT & COMPONENTS */
+#nb { position: fixed; top: 0; left: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 24px 64px; z-index: 1000; transition: all .3s ease; background: transparent; }
+#nb.sc { padding: 16px 64px; background: rgba(255, 255, 255, 0.92); border-bottom: 1px solid var(--dark); backdrop-filter: blur(12px); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02); }
+.logo { font-family: var(--f-head); font-size: 28px; letter-spacing: 1px; color: var(--black); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.logo span { color: var(--orange); }
+.logo-sq { width: 16px; height: 16px; background: var(--orange); transform: rotate(45deg); }
+.nav { display: flex; gap: 32px; }
+.nav a { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; color: var(--smoke); text-decoration: none; letter-spacing: 1px; transition: color .3s; padding: 4px 0; position: relative; }
+.nav a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px; background: var(--orange); transition: width .3s; }
+.nav a:hover { color: var(--orange); }
+.nav a:hover::after { width: 100%; }
+.nbtn { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; color: var(--orange); border: 1px solid var(--orange); padding: 10px 20px; text-decoration: none; letter-spacing: 1px; transition: all .3s; border-radius: 4px; }
+.nbtn:hover { background: var(--orange); color: var(--white); box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25); }
+
+/* HERO */
+.hsec { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 120px 64px 60px 64px; gap: 64px; position: relative; background: radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.04) 0%, transparent 50%); }
+.hsec::before { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--dark), transparent); }
+.hinfo { max-width: 620px; }
+.htag { font-family: var(--f-mono); font-size: 12px; color: var(--orange); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+.htag::before { content: ''; width: 24px; height: 1px; background: var(--orange); }
+.hhead { font-family: var(--f-head); font-size: 80px; line-height: 0.95; color: var(--black); letter-spacing: 1px; margin-bottom: 24px; }
+.hhead span { color: transparent; -webkit-text-stroke: 1px var(--steel); }
+.hsub { font-size: 16px; color: var(--smoke); margin-bottom: 40px; max-width: 520px; }
+.hbtns { display: flex; gap: 20px; }
+.btn-p { font-family: var(--f-mono); font-size: 13px; text-transform: uppercase; color: var(--white); background: var(--orange); border: none; padding: 18px 36px; letter-spacing: 1px; text-decoration: none; transition: all .3s; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3); border-radius: 4px; }
+.btn-p:hover { background: var(--od); box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4); transform: translateY(-2px); }
+.btn-s { font-family: var(--f-mono); font-size: 13px; text-transform: uppercase; color: var(--black); border: 1px solid var(--mid); padding: 18px 36px; letter-spacing: 1px; text-decoration: none; transition: all .3s; border-radius: 4px; }
+.btn-s:hover { border-color: var(--orange); color: var(--orange); background: rgba(16, 185, 129, 0.02); }
+.hvisual { display: flex; justify-content: center; align-items: center; }
+
+/* STATS */
+.stsec { padding: 60px 64px; display: flex; justify-content: space-between; border-bottom: 1px solid var(--dark); background: var(--off-white); }
+.stcard { display: flex; flex-direction: column; min-width: 160px; }
+.stnum { font-family: var(--f-head); font-size: 56px; color: var(--orange); line-height: 1; display: inline-block; }
+.stlbl { font-family: var(--f-mono); font-size: 11px; text-transform: uppercase; color: var(--steel); letter-spacing: 1px; margin-top: 8px; }
+
+/* REVEAL ANIMATIONS */
+.rv { opacity: 0; transform: translateY(40px); transition: opacity 1s cubic-bezier(0.2, 1, 0.2, 1), transform 1s cubic-bezier(0.2, 1, 0.2, 1); }
+.rvl { opacity: 0; transform: translateX(-40px); transition: opacity 1s cubic-bezier(0.2, 1, 0.2, 1), transform 1s cubic-bezier(0.2, 1, 0.2, 1); }
+.vis { opacity: 1; transform: none; }
+
+/* CAPABILITIES CARDS WITH IMAGE BACKDROP */
+.csec { padding: 120px 64px; background: var(--white); position: relative; }
+.shead { font-family: var(--f-head); font-size: 54px; margin-bottom: 16px; letter-spacing: 1px; color: var(--black); }
+.ssub { font-family: var(--f-mono); font-size: 13px; color: var(--orange); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 60px; }
+.grid-c { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+
+.ccard { 
+  border: 1px solid var(--dark); 
+  height: 420px;
+  transition: all .4s cubic-bezier(0.2, 1, 0.2, 1); 
+  position: relative; 
+  background: var(--off-white); 
+  overflow: hidden; 
+  border-radius: 6px; 
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.ccard-img-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(0.6) brightness(0.9) contrast(1.05);
+  transition: all 0.6s cubic-bezier(0.2, 1, 0.2, 1);
+}
+.ccard::before { 
+  content: ''; 
+  position: absolute; 
+  inset: 0; 
+  background: linear-gradient(to bottom, transparent 30%, rgba(15, 23, 42, 0.85) 100%); 
+  z-index: 1; 
+}
+.ccard:hover { 
+  border-color: var(--orange); 
+  transform: translateY(-8px); 
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.15); 
+}
+.ccard:hover .ccard-img-bg {
+  filter: grayscale(0) brightness(0.95) contrast(1.1);
+  transform: scale(1.05);
+}
+.ccard-content {
+  position: relative;
+  z-index: 2;
+  padding: 32px 24px;
+}
+.cic { 
+  font-family: var(--f-mono); 
+  font-size: 12px; 
+  font-weight: 700; 
+  color: var(--ob); 
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+.cttl { 
+  font-family: var(--f-head); 
+  font-size: 26px; 
+  letter-spacing: 0.5px; 
+  margin-bottom: 10px; 
+  color: var(--white); 
+}
+.cdsc { 
+  font-size: 13.5px; 
+  color: var(--mid); 
+  line-height: 1.5;
+}
+
+/* CORE VALUES */
+.vsec { padding: 100px 64px; background: var(--off-white); display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; align-items: center; border-top: 1px solid var(--dark); border-bottom: 1px solid var(--dark); }
+.vleft { max-width: 440px; }
+.vright { display: flex; flex-direction: column; gap: 1px; background: var(--mid); border-radius: 6px; overflow: hidden; border: 1px solid var(--dark); }
+.vrow { display: grid; grid-template-columns: 80px 1fr; padding: 32px; background: var(--white); align-items: center; transition: background .3s; }
+.vrow:hover { background: var(--off-white); }
+.vnum { font-family: var(--f-head); font-size: 32px; color: var(--steel); }
+.vtxt { font-size: 16px; font-weight: 500; color: var(--light); }
+
+/* --- UPDATED HARDWARE PRODUCTS (WITH VISUAL CONTEXT IMAGES) --- */
+.psec { padding: 120px 64px; background: var(--white); }
+.pnav { display: flex; gap: 16px; margin-bottom: 60px; border-bottom: 1px solid var(--dark); padding-bottom: 16px; }
+.pntab { font-family: var(--f-mono); font-size: 13px; text-transform: uppercase; color: var(--smoke); background: none; border: none; padding: 8px 24px; letter-spacing: 1px; transition: all .3s; position: relative; }
+.pntab.act { color: var(--orange); font-weight: 700; }
+.pntab.act::after { content: ''; position: absolute; bottom: -17px; left: 0; width: 100%; height: 2px; background: var(--orange); }
+.pntab:not(.act):hover { color: var(--black); }
+.pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.pcard { border: 1px solid var(--dark); background: var(--off-white); transition: all .4s; display: flex; flex-direction: column; border-radius: 6px; overflow: hidden; }
+.pcard:hover { border-color: var(--mid); transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04); background: var(--white); }
+
+/* Custom dynamic hardware image container */
+.pimg-container { 
+  width: 100%; 
+  height: 240px; 
+  background: var(--dark); 
+  border-bottom: 1px solid var(--dark); 
+  position: relative; 
+  overflow: hidden; 
+}
+.pimg-real {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.5) contrast(1.05) brightness(0.95);
+  transition: all 0.5s cubic-bezier(0.2, 1, 0.2, 1);
+}
+.pcard:hover .pimg-real {
+  filter: grayscale(0) contrast(1.1) brightness(1);
+  transform: scale(1.03);
+}
+
+.pbody { padding: 32px; flex-grow: 1; display: flex; flex-direction: column; }
+.ptag { font-family: var(--f-mono); font-size: 10px; text-transform: uppercase; color: var(--orange); letter-spacing: 1.5px; margin-bottom: 12px; }
+.pttl { font-family: var(--f-head); font-size: 26px; letter-spacing: 0.5px; margin-bottom: 12px; color: var(--black); }
+.pdsc { font-size: 14px; color: var(--smoke); margin-bottom: 24px; flex-grow: 1; }
+.pitems { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 32px; border-top: 1px dashed var(--mid); padding-top:24px; }
+.pitems li { font-size: 13px; color: var(--steel); display: flex; align-items: center; gap: 10px; }
+.pitems li::before { content: ''; width: 4px; height: 4px; background: var(--orange); transform: rotate(45deg); }
+.pbtn { font-family: var(--f-mono); font-size: 11px; text-transform: uppercase; color: var(--black); text-decoration: none; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; transition: color .3s; margin-top: auto; }
+.pbtn:hover { color: var(--orange); }
+
+/* TRUST/GALLERY */
+.gsec { padding: 120px 64px; background: var(--off-white); border-top: 1px solid var(--dark); border-bottom: 1px solid var(--dark); }
+.ggrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.gitem { height: 280px; background: var(--white); border: 1px solid var(--dark); display: flex; flex-direction: column; justify-content: flex-end; padding: 32px; position: relative; overflow: hidden; transition: all .4s cubic-bezier(0.2, 1, 0.2, 1); border-radius: 6px; }
+.gitem::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(15, 23, 42, 0.75) 100%); z-index: 1; }
+.gitem-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: grayscale(0.5) contrast(1.1) brightness(0.9); transition: all .6s; transform: scale(1.02); }
+.gitem:hover .gitem-bg { filter: grayscale(0) contrast(1.1) brightness(0.85); transform: scale(1.08); }
+.gitem:hover { border-color: var(--orange); transform: translateY(-4px); box-shadow: 0 10px 25px rgba(16, 185, 129, 0.1); }
+.gcat { font-family: var(--f-mono); font-size: 10px; text-transform: uppercase; color: var(--ob); letter-spacing: 1.5px; position: relative; z-index: 2; margin-bottom: 6px; }
+.gttl { font-family: var(--f-head); font-size: 22px; color: var(--white); position: relative; z-index: 2; letter-spacing: 0.5px; }
+
+/* CONTACT & MAP SECTION */
+.c-map-container { display: grid; grid-template-columns: 1.2fr 1fr; background: var(--white); }
+.ctsec { padding: 120px 64px; background: var(--white); border-right: 1px solid var(--dark); }
+.form-g { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+.f-field { display: flex; flex-direction: column; gap: 8px; }
+.f-field label { font-family: var(--f-mono); font-size: 11px; text-transform: uppercase; color: var(--steel); letter-spacing: 1px; }
+.f-field input, .f-field textarea { background: var(--off-white); border: 1px solid var(--mid); padding: 16px; color: var(--black); font-family: var(--f-body); font-size: 14px; transition: all .3s; border-radius: 4px; }
+.f-field input:focus, .f-field textarea:focus { outline: none; border-color: var(--orange); background: var(--white); box-shadow: 0 0 10px rgba(16, 185, 129, 0.08); }
+.f-full { grid-column: span 2; }
+.msec { height: 100%; min-height: 600px; position: relative; background: var(--off-white); }
+.map-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; text-align: center; }
+.m-card { background: var(--white); padding: 40px; border: 1px solid var(--mid); max-width: 400px; text-align: left; box-shadow: 0 15px 45px rgba(0,0,0,0.04); position: relative; z-index: 2; margin: 60px; border-radius: 6px; }
+.m-ttl { font-family: var(--f-head); font-size: 24px; margin-bottom: 16px; letter-spacing: 0.5px; color: var(--black); }
+.m-line { font-size: 14px; color: var(--smoke); margin-bottom: 12px; display: flex; gap: 12px; }
+.m-line strong { color: var(--steel); font-family: var(--f-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; min-width: 60px; display: inline-block; }
+
+/* FOOTER */
+footer { background: var(--off-white); padding: 80px 64px 40px 64px; border-top: 1px solid var(--dark); }
+.fgrid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 48px; margin-bottom: 60px; }
+.fdesc { font-size: 14px; color: var(--smoke); margin-top: 16px; max-width: 320px; }
+.fct { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; color: var(--black); letter-spacing: 1px; margin-bottom: 24px; font-weight: 700; }
+.flinks { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.flinks a { font-size: 14px; color: var(--smoke); text-decoration: none; transition: color .3s; }
+.flinks a:hover { color: var(--orange); }
+.fbot { display: flex; justify-content: space-between; align-items: center; padding-top: 40px; border-top: 1px solid var(--dark); }
+.fcopy { font-size: 13px; color: var(--steel); }
+.fcopy span { color: var(--black); font-weight: 500; }
+.cbadges { display: flex; gap: 16px; }
+.cbadge { font-family: var(--f-mono); font-size: 10px; text-transform: uppercase; color: var(--smoke); border: 1px solid var(--mid); padding: 6px 12px; letter-spacing: 1px; background: var(--white); border-radius: 4px; }
+
+/* TRUSTED MARKET TITANS */
+.tmsec { padding: 100px 64px; background: var(--off-black); position: relative; overflow: hidden; border-top: 1px solid rgba(16,185,129,0.15); border-bottom: 1px solid rgba(16,185,129,0.15); }
+.tmsec::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(16, 185, 129, 0.06) 0%, transparent 70%); pointer-events: none; }
+.tm-inner { position: relative; z-index: 1; }
+.tmsec .ssub { color: var(--ob); }
+.tm-title { color: var(--white); margin-bottom: 16px; }
+.tm-desc { font-size: 16px; color: var(--steel); max-width: 600px; margin-bottom: 60px; }
+
+/* Scrolling logo strip */
+.tm-logo-strip { width: 100%; overflow: hidden; margin-bottom: 64px; border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); padding: 24px 0; mask-image: linear-gradient(90deg, transparent 0%, black 15%, black 85%, transparent 100%); -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 15%, black 85%, transparent 100%); }
+.tm-logo-track { display: flex; align-items: center; gap: 48px; animation: tmScroll 28s linear infinite; width: max-content; }
+.tm-logo-track:hover { animation-play-state: paused; }
+.tm-logo-item { display: flex; align-items: center; justify-content: center; min-width: 160px; height: 60px; border: 1px solid rgba(255,255,255,0.07); background: rgba(255,255,255,0.02); border-radius: 4px; padding: 0 20px; transition: all .3s; flex-shrink: 0; }
+.tm-logo-item:hover { border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.04); }
+.tm-logo-item.tm-highlight { border-color: rgba(16,185,129,0.25); background: rgba(16,185,129,0.05); min-width: 180px; }
+.tm-logo-img { height: 36px; width: auto; object-fit: contain; filter: brightness(0) invert(1); opacity: 0.6; transition: opacity .4s, filter .4s; }
+.tm-logo-item:hover .tm-logo-img { opacity: 1; filter: brightness(0) invert(1) sepia(1) saturate(3) hue-rotate(100deg); }
+.tm-brand { font-family: var(--f-mono); font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.35); letter-spacing: 2.5px; text-transform: uppercase; transition: color .3s; }
+.tm-logo-item:hover .tm-brand { color: rgba(255,255,255,0.7); }
+@keyframes tmScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* TM Cards */
+.tm-cards { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; }
+.tmcard { border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); padding: 40px; border-radius: 6px; transition: all .4s; }
+.tmcard:hover { border-color: rgba(16,185,129,0.25); background: rgba(16,185,129,0.04); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
+.tmcard-logo { margin-bottom: 24px; }
+.tmcard-body {}
+.tmcard-tag { font-family: var(--f-mono); font-size: 11px; text-transform: uppercase; color: var(--ob); letter-spacing: 1.5px; margin-bottom: 12px; }
+.tmcard-text { font-size: 14px; color: var(--steel); line-height: 1.6; }
+.tmcard-num { font-family: var(--f-head); font-size: 64px; color: var(--white); line-height: 1; margin-bottom: 12px; }
+
+@media(max-width:992px){ .tm-cards { grid-template-columns: 1fr 1fr; } .tmsec { padding: 80px 32px; } }
+@media(max-width:600px){ .tm-cards { grid-template-columns: 1fr; } }
+
+@media(max-width:1200px){
+  .grid-c { grid-template-columns: repeat(2, 1fr); }
+  .pgrid { grid-template-columns: repeat(2, 1fr); }
+  .ggrid { grid-template-columns: repeat(2, 1fr); }
+  .hhead { font-size: 64px; }
+}
+@media(max-width:992px){
+  #nb { padding: 20px 32px; }
+  #nb.sc { padding: 14px 32px; }
+  .hsec { grid-template-columns: 1fr; padding: 14px 32px; padding-top: 140px; gap: 48px; text-align: center; }
+  .hinfo, .hsub { max-width: 100%; margin-left: auto; margin-right: auto; }
+  .htag { justify-content: center; }
+  .htag::after { content: ''; width: 24px; height: 1px; background: var(--orange); }
+  .hbtns { justify-content: center; }
+  .hvisual { order: -1; }
+  .hero-image-container { max-width: 440px; height: 440px; }
+  .stsec { padding: 40px 32px; flex-wrap: wrap; gap: 24px; }
+  .csec, .vsec, .psec, .gsec, .ctsec { padding: 80px 32px; }
+  .vsec { grid-template-columns: 1fr; gap: 40px; }
+  .c-map-container { grid-template-columns: 1fr; }
+  .msec { min-height: 400px; }
+  .fgrid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .fbot { flex-direction: column; gap: 20px; text-align: center; }
+}
+@media(max-width:600px){
+  .grid-c, .pgrid, .ggrid, .fgrid { grid-template-columns: 1fr; }
+  .form-g { grid-template-columns: 1fr; }
+  .f-full { grid-column: span 1; }
+  .hhead { font-size: 48px; }
+  .hbtns { flex-direction: column; }
+  .m-card { margin: 20px; padding: 24px; }
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+
+<!-- NAVIGATION HEADER -->
+<header id="nb">
+  <a href="#" class="logo">
+    <img src="https://powertechcontrols.tieupsolutions.com/assets/images/logo.png" alt="Power Tech Controls " style="height:48px; width:auto; object-fit:contain;">
+  </a>
+  <nav class="nav">
+    <a href="#capabilities">Capabilities</a>
+    <a href="#values">Core Values</a>
+    <a href="#products">Products</a>
+    <a href="#gallery">Our Work</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a href="#contact" class="nbtn">Get a Quote</a>
+</header>
+
+<section class="hsec">
+  <div class="hinfo rvl">
+    <div class="htag">Engineering Excellence</div>
+    <h1 class="hhead">Industrial Automation <br><span>& Control Systems</span></h1>
+    <p class="hsub">Power Tech Controls is Chennai's leading integrator of turnkey automation environments. We construct heavy-duty PLC panels, SCADA tracking frameworks, and high-performance IoT gateway networks for global manufacturers.</p>
+    <div class="hbtns">
+      <a href="#contact" class="btn-p">Initiate Project</a>
+      <a href="#capabilities" class="btn-s">Our Capabilities</a>
+    </div>
+  </div>
+  
+  <div class="hvisual rv">
+    <div class="hero-image-container" id="heroCarousel">
+      <!-- STUNNING ANIMATED INDUSTRIAL HERO SVG -->
+      <svg viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#060d1a"/>
+            <stop offset="100%" stop-color="#0a1628"/>
+          </linearGradient>
+          <linearGradient id="screenBg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#001a0d"/>
+            <stop offset="100%" stop-color="#000d07"/>
+          </linearGradient>
+          <linearGradient id="panelFace" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1a2a3a"/>
+            <stop offset="100%" stop-color="#0d1a28"/>
+          </linearGradient>
+          <linearGradient id="panelTop" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2a3d52"/>
+            <stop offset="100%" stop-color="#1a2a3a"/>
+          </linearGradient>
+          <linearGradient id="panelSide" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#0d1a28"/>
+            <stop offset="100%" stop-color="#060d1a"/>
+          </linearGradient>
+          <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0d1f10"/>
+            <stop offset="100%" stop-color="#050d07"/>
+          </linearGradient>
+          <linearGradient id="grnGlow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#10b981" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="ledGreen" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#6ee7b7"/>
+            <stop offset="60%" stop-color="#10b981"/>
+            <stop offset="100%" stop-color="#065f46"/>
+          </radialGradient>
+          <radialGradient id="ledRed" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fca5a5"/>
+            <stop offset="60%" stop-color="#ef4444"/>
+            <stop offset="100%" stop-color="#7f1d1d"/>
+          </radialGradient>
+          <radialGradient id="ledAmber" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fde68a"/>
+            <stop offset="60%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#78350f"/>
+          </radialGradient>
+          <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="4" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="screenGlow" x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur stdDeviation="3" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <clipPath id="mainScreen"><rect x="133" y="120" width="176" height="128" rx="2"/></clipPath>
+          <pattern id="gridpat" width="16" height="16" patternUnits="userSpaceOnUse">
+            <path d="M16 0L0 0 0 16" fill="none" stroke="#10b981" stroke-width="0.3" stroke-opacity="0.12"/>
+          </pattern>
+        </defs>
+
+        <rect width="520" height="520" fill="url(#bg)"/>
+        <rect width="520" height="520" fill="url(#gridpat)"/>
+        <ellipse cx="260" cy="280" rx="210" ry="150" fill="url(#coreGlow)">
+          <animate attributeName="rx" values="210;235;210" dur="5s" repeatCount="indefinite"/>
+        </ellipse>
+
+        <!-- 3D Cabinet shadow -->
+        <ellipse cx="262" cy="478" rx="158" ry="16" fill="#000" opacity="0.55"/>
+
+        <!-- 3D right side -->
+        <polygon points="400,105 432,122 432,438 400,421" fill="url(#panelSide)" stroke="#040a14" stroke-width="1"/>
+        <!-- 3D top -->
+        <polygon points="118,88 400,88 432,105 150,105" fill="url(#panelTop)" stroke="#040a14" stroke-width="1"/>
+        <!-- Front face -->
+        <rect x="118" y="105" width="282" height="318" fill="url(#panelFace)" stroke="#1e3a5f" stroke-width="1.2"/>
+        <!-- Inner recess -->
+        <rect x="126" y="113" width="266" height="302" rx="2" fill="#08111e" stroke="#0e2040" stroke-width="0.8"/>
+
+        <!-- MAIN SCADA SCREEN -->
+        <rect x="133" y="120" width="176" height="128" rx="3" fill="url(#screenBg)" stroke="#10b981" stroke-width="1" filter="url(#screenGlow)"/>
+        <rect x="133" y="120" width="176" height="128" rx="3" fill="url(#grnGlow)" opacity="0.05"/>
+        <line x1="133" y1="156" x2="309" y2="156" stroke="#10b981" stroke-width="0.3" stroke-opacity="0.2"/>
+        <line x1="133" y1="184" x2="309" y2="184" stroke="#10b981" stroke-width="0.3" stroke-opacity="0.2"/>
+        <line x1="133" y1="212" x2="309" y2="212" stroke="#10b981" stroke-width="0.3" stroke-opacity="0.2"/>
+        <line x1="192" y1="120" x2="192" y2="248" stroke="#10b981" stroke-width="0.3" stroke-opacity="0.2"/>
+        <line x1="251" y1="120" x2="251" y2="248" stroke="#10b981" stroke-width="0.3" stroke-opacity="0.2"/>
+        <text x="141" y="134" font-family="monospace" font-size="7.5" fill="#34d399" opacity="0.8" letter-spacing="1">SCADA  SYS-01</text>
+        <circle cx="300" cy="130" r="3.5" fill="#10b981" opacity="0.9">
+          <animate attributeName="opacity" values="0.9;0.15;0.9" dur="1.4s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- Animated waveform -->
+        <g clip-path="url(#mainScreen)">
+          <polyline fill="none" stroke="#10b981" stroke-width="1.8" stroke-linecap="round"
+            points="-60,184 -44,184 -36,164 -20,207 -4,172 12,193 28,160 44,201 60,178 76,189 92,162 108,203 124,180 140,170 156,197 172,180 188,191 204,167 220,203 236,183 252,175 268,197 284,180 300,191 316,162 332,201 348,176 364,190">
+            <animateTransform attributeName="transform" type="translate" from="0,0" to="-212,0" dur="3.2s" repeatCount="indefinite"/>
+          </polyline>
+          <polyline fill="none" stroke="#10b981" stroke-width="1.8" stroke-linecap="round"
+            points="-60,184 -44,184 -36,164 -20,207 -4,172 12,193 28,160 44,201 60,178 76,189 92,162 108,203 124,180 140,170 156,197 172,180 188,191 204,167 220,203 236,183 252,175 268,197 284,180 300,191 316,162 332,201 348,176 364,190">
+            <animateTransform attributeName="transform" type="translate" from="212,0" to="0,0" dur="3.2s" repeatCount="indefinite"/>
+          </polyline>
+          <polyline fill="none" stroke="#34d399" stroke-width="0.8" stroke-opacity="0.35" stroke-dasharray="4 3"
+            points="-60,193 -40,178 -20,202 0,168 20,196 40,164 60,197 80,175 100,201 120,177 140,194 160,167 180,197 200,178 220,191 240,170 260,200 280,180 300,191 320,172 340,199 360,180">
+            <animateTransform attributeName="transform" type="translate" from="140,0" to="-72,0" dur="5s" repeatCount="indefinite"/>
+          </polyline>
+        </g>
+
+        <!-- Screen status bar -->
+        <rect x="133" y="237" width="176" height="11" fill="#001a0d" opacity="0.95"/>
+        <rect x="136" y="239" width="38" height="7" rx="1" fill="#10b981" opacity="0.25" stroke="#10b981" stroke-width="0.5"/>
+        <text x="138" y="245" font-family="monospace" font-size="5.5" fill="#34d399">ONLINE</text>
+        <text x="180" y="245" font-family="monospace" font-size="5.5" fill="#64748b">|  99.8%  |  PLC-A1  |  50.01Hz</text>
+
+        <!-- SIDE SCREEN -->
+        <rect x="317" y="120" width="114" height="128" rx="3" fill="url(#screenBg)" stroke="#10b981" stroke-width="0.8" filter="url(#screenGlow)"/>
+        <text x="325" y="134" font-family="monospace" font-size="7" fill="#34d399" opacity="0.8">LOAD MONITOR</text>
+        <rect x="325" y="220" width="14" height="0" rx="1" fill="#10b981" opacity="0.8">
+          <animate attributeName="height" values="0;48;38;55;48" dur="0.5s" fill="freeze" begin="0.1s"/>
+          <animate attributeName="y" values="220;172;182;165;172" dur="0.5s" fill="freeze" begin="0.1s"/>
+          <animate attributeName="height" values="48;36;54;48" dur="3s" repeatCount="indefinite" begin="0.6s"/>
+          <animate attributeName="y" values="172;184;166;172" dur="3s" repeatCount="indefinite" begin="0.6s"/>
+        </rect>
+        <rect x="344" y="220" width="14" height="0" rx="1" fill="#34d399" opacity="0.7">
+          <animate attributeName="height" values="0;62;62" dur="0.6s" fill="freeze" begin="0.2s"/>
+          <animate attributeName="y" values="220;158;158" dur="0.6s" fill="freeze" begin="0.2s"/>
+          <animate attributeName="height" values="62;46;70;62" dur="4s" repeatCount="indefinite" begin="0.8s"/>
+          <animate attributeName="y" values="158;174;150;158" dur="4s" repeatCount="indefinite" begin="0.8s"/>
+        </rect>
+        <rect x="363" y="220" width="14" height="0" rx="1" fill="#10b981" opacity="0.55">
+          <animate attributeName="height" values="0;30;30" dur="0.7s" fill="freeze" begin="0.3s"/>
+          <animate attributeName="y" values="220;190;190" dur="0.7s" fill="freeze" begin="0.3s"/>
+          <animate attributeName="height" values="30;56;22;30" dur="2.5s" repeatCount="indefinite" begin="1s"/>
+          <animate attributeName="y" values="190;164;198;190" dur="2.5s" repeatCount="indefinite" begin="1s"/>
+        </rect>
+        <rect x="382" y="220" width="14" height="0" rx="1" fill="#34d399" opacity="0.75">
+          <animate attributeName="height" values="0;44;44" dur="0.8s" fill="freeze" begin="0.4s"/>
+          <animate attributeName="y" values="220;176;176" dur="0.8s" fill="freeze" begin="0.4s"/>
+          <animate attributeName="height" values="44;26;52;44" dur="3.5s" repeatCount="indefinite" begin="1.2s"/>
+          <animate attributeName="y" values="176;194;168;176" dur="3.5s" repeatCount="indefinite" begin="1.2s"/>
+        </rect>
+        <rect x="401" y="220" width="14" height="0" rx="1" fill="#10b981" opacity="0.5">
+          <animate attributeName="height" values="0;36;36" dur="0.9s" fill="freeze" begin="0.5s"/>
+          <animate attributeName="y" values="220;184;184" dur="0.9s" fill="freeze" begin="0.5s"/>
+          <animate attributeName="height" values="36;60;20;36" dur="3.8s" repeatCount="indefinite" begin="1.4s"/>
+          <animate attributeName="y" values="184;160;200;184" dur="3.8s" repeatCount="indefinite" begin="1.4s"/>
+        </rect>
+        <line x1="320" y1="221" x2="420" y2="221" stroke="#1e3a5f" stroke-width="0.8"/>
+        <text x="325" y="233" font-family="monospace" font-size="6" fill="#334155">A    B    C    D    E</text>
+        <!-- side screen scan -->
+        <rect x="317" y="120" width="114" height="2" fill="#10b981" opacity="0">
+          <animateTransform attributeName="transform" type="translate" from="0,0" to="0,128" dur="2.2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;0.3;0.3;0" dur="2.2s" repeatCount="indefinite"/>
+        </rect>
+
+        <!-- DIVIDER -->
+        <rect x="133" y="255" width="298" height="1" fill="#1e3a5f" opacity="0.6"/>
+
+        <!-- DIGITAL READOUTS -->
+        <rect x="133" y="262" width="130" height="44" rx="3" fill="#020c05" stroke="#10b981" stroke-width="0.8"/>
+        <text x="141" y="274" font-family="monospace" font-size="6" fill="#10b981" opacity="0.6" letter-spacing="1">OUTPUT FREQ</text>
+        <text x="141" y="296" font-family="monospace" font-size="20" font-weight="700" fill="#10b981" filter="url(#softGlow)">50.01 <tspan font-size="10" dy="-4">Hz</tspan></text>
+
+        <rect x="271" y="262" width="80" height="44" rx="3" fill="#020c05" stroke="#10b981" stroke-width="0.8"/>
+        <text x="278" y="274" font-family="monospace" font-size="6" fill="#10b981" opacity="0.6">VOLTAGE</text>
+        <text x="278" y="296" font-family="monospace" font-size="16" font-weight="700" fill="#34d399" filter="url(#softGlow)">415 V</text>
+
+        <rect x="358" y="262" width="73" height="44" rx="3" fill="#020c05" stroke="#10b981" stroke-width="0.8"/>
+        <text x="364" y="274" font-family="monospace" font-size="6" fill="#10b981" opacity="0.6">CURRENT</text>
+        <text x="364" y="296" font-family="monospace" font-size="16" font-weight="700" fill="#34d399" filter="url(#softGlow)">32 A</text>
+
+        <!-- LED INDICATOR PANEL -->
+        <rect x="133" y="314" width="298" height="38" rx="3" fill="#06111e" stroke="#0e2040" stroke-width="0.8"/>
+        <text x="141" y="325" font-family="monospace" font-size="6" fill="#334155" letter-spacing="1">STATUS INDICATORS</text>
+        <!-- LEDs -->
+        <circle cx="154" cy="341" r="5.5" fill="url(#ledGreen)" filter="url(#softGlow)"><animate attributeName="opacity" values="1;0.2;1" dur="1.1s" repeatCount="indefinite"/></circle>
+        <text x="154" y="356" font-family="monospace" font-size="5" fill="#334155" text-anchor="middle">PLC</text>
+        <circle cx="178" cy="341" r="5.5" fill="url(#ledGreen)" filter="url(#softGlow)"><animate attributeName="opacity" values="1;0.3;1" dur="1.7s" repeatCount="indefinite" begin="0.3s"/></circle>
+        <text x="178" y="356" font-family="monospace" font-size="5" fill="#334155" text-anchor="middle">DRV</text>
+        <circle cx="202" cy="341" r="5.5" fill="url(#ledGreen)" filter="url(#softGlow)" opacity="0.9"/>
+        <text x="202" y="356" font-family="monospace" font-size="5" fill="#334155" text-anchor="middle">NET</text>
+        <circle cx="226" cy="341" r="5.5" fill="url(#ledAmber)" filter="url(#softGlow)"><animate attributeName="opacity" values="1;0.15;1" dur="2s" repeatCount="indefinite" begin="0.6s"/></circle>
+        <text x="226" y="356" font-family="monospace" font-size="5" fill="#334155" text-anchor="middle">ALM</text>
+        <circle cx="250" cy="341" r="5.5" fill="url(#ledRed)" filter="url(#softGlow)" opacity="0.28"/>
+        <text x="250" y="356" font-family="monospace" font-size="5" fill="#334155" text-anchor="middle">FLT</text>
+        <circle cx="298" cy="341" r="5.5" fill="url(#ledGreen)" filter="url(#softGlow)"><animate attributeName="opacity" values="0.2;1;0.2" dur="0.9s" repeatCount="indefinite"/></circle>
+        <text x="298" y="356" font-family="monospace" font-size="5" fill="#334155" text-anchor="middle">I/O</text>
+        <circle cx="322" cy="341" r="5.5" fill="url(#ledGreen)" filter="url(#softGlow)"><animate attributeName="opacity" values="1;0.4;1" dur="1.5s" repeatCount="indefinite" begin="0.5s"/></circle>
+        <text x="322" y="356" font-family="monospace" font-size="5" fill="#334155" text-anchor="middle">COM</text>
+        <circle cx="346" cy="341" r="5.5" fill="url(#ledGreen)" filter="url(#softGlow)" opacity="0.85"/>
+        <text x="346" y="356" font-family="monospace" font-size="5" fill="#334155" text-anchor="middle">PWR</text>
+        <circle cx="370" cy="341" r="5.5" fill="url(#ledAmber)" filter="url(#softGlow)"><animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite" begin="1s"/></circle>
+        <text x="370" y="356" font-family="monospace" font-size="5" fill="#334155" text-anchor="middle">TEMP</text>
+        <circle cx="394" cy="341" r="5.5" fill="url(#ledGreen)" filter="url(#softGlow)"><animate attributeName="opacity" values="1;0.3;1" dur="2.3s" repeatCount="indefinite" begin="0.8s"/></circle>
+        <text x="394" y="356" font-family="monospace" font-size="5" fill="#334155" text-anchor="middle">SYS</text>
+
+        <!-- BUTTON BANK -->
+        <rect x="133" y="361" width="298" height="52" rx="3" fill="#06111e" stroke="#0e2040" stroke-width="0.8"/>
+        <!-- E-Stop -->
+        <circle cx="163" cy="384" r="18" fill="#100404" stroke="#334155" stroke-width="1.5"/>
+        <circle cx="163" cy="384" r="13" fill="#dc2626" filter="url(#softGlow)">
+          <animate attributeName="fill" values="#dc2626;#b91c1c;#dc2626" dur="4s" repeatCount="indefinite"/>
+        </circle>
+        <text x="163" y="409" font-family="monospace" font-size="5.5" fill="#64748b" text-anchor="middle">E-STOP</text>
+        <!-- Start -->
+        <circle cx="204" cy="384" r="13" fill="#0a1a0d" stroke="#334155" stroke-width="1.2"/>
+        <circle cx="204" cy="384" r="9" fill="#16a34a" filter="url(#softGlow)" opacity="0.9"/>
+        <text x="204" y="408" font-family="monospace" font-size="5.5" fill="#64748b" text-anchor="middle">START</text>
+        <!-- Stop -->
+        <circle cx="232" cy="384" r="13" fill="#0a0808" stroke="#334155" stroke-width="1.2"/>
+        <circle cx="232" cy="384" r="9" fill="#7f1d1d" opacity="0.7"/>
+        <text x="232" y="408" font-family="monospace" font-size="5.5" fill="#64748b" text-anchor="middle">STOP</text>
+        <!-- Mode selector -->
+        <rect x="253" y="371" width="36" height="26" rx="3" fill="#040c14" stroke="#334155" stroke-width="1"/>
+        <circle cx="271" cy="384" r="9" fill="#0d1f2d" stroke="#475569" stroke-width="1"/>
+        <line x1="271" y1="384" x2="279" y2="377" stroke="#10b981" stroke-width="2" stroke-linecap="round">
+          <animateTransform attributeName="transform" type="rotate" values="0,271,384;50,271,384;50,271,384;0,271,384" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 0 0;0.4 0 0.2 1"/>
+        </line>
+        <text x="271" y="407" font-family="monospace" font-size="5.5" fill="#64748b" text-anchor="middle">MODE</text>
+        <!-- Speed pot -->
+        <circle cx="322" cy="384" r="12" fill="#040c14" stroke="#475569" stroke-width="1"/>
+        <line x1="322" y1="374" x2="322" y2="378" stroke="#10b981" stroke-width="1.5" stroke-linecap="round">
+          <animateTransform attributeName="transform" type="rotate" from="0,322,384" to="360,322,384" dur="8s" repeatCount="indefinite"/>
+        </line>
+        <text x="322" y="407" font-family="monospace" font-size="5.5" fill="#64748b" text-anchor="middle">SPEED</text>
+        <!-- Torque pot -->
+        <circle cx="355" cy="384" r="12" fill="#040c14" stroke="#475569" stroke-width="1"/>
+        <line x1="355" y1="374" x2="355" y2="378" stroke="#34d399" stroke-width="1.5" stroke-linecap="round">
+          <animateTransform attributeName="transform" type="rotate" from="0,355,384" to="-360,355,384" dur="12s" repeatCount="indefinite"/>
+        </line>
+        <text x="355" y="407" font-family="monospace" font-size="5.5" fill="#64748b" text-anchor="middle">TORQ</text>
+        <!-- Key switch -->
+        <rect x="375" y="374" width="24" height="20" rx="10" fill="#040c14" stroke="#334155" stroke-width="1"/>
+        <rect x="384" y="377" width="6" height="14" rx="2" fill="#334155">
+          <animateTransform attributeName="transform" type="rotate" values="0,387,384;45,387,384;45,387,384;0,387,384" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 0 0;0.4 0 0.2 1"/>
+        </rect>
+        <text x="387" y="407" font-family="monospace" font-size="5.5" fill="#64748b" text-anchor="middle">KEY</text>
+
+        <!-- TERMINAL STRIP -->
+        <rect x="133" y="419" width="298" height="8" rx="1" fill="#050f1a"/>
+        <g fill="#0d1f30" stroke="#1e3a5f" stroke-width="0.5">
+          <rect x="136" y="421" width="8" height="5"/><rect x="146" y="421" width="8" height="5"/>
+          <rect x="156" y="421" width="8" height="5"/><rect x="166" y="421" width="8" height="5"/>
+          <rect x="176" y="421" width="8" height="5"/><rect x="186" y="421" width="8" height="5"/>
+          <rect x="196" y="421" width="8" height="5"/><rect x="206" y="421" width="8" height="5"/>
+          <rect x="216" y="421" width="8" height="5"/><rect x="226" y="421" width="8" height="5"/>
+          <rect x="236" y="421" width="8" height="5"/><rect x="246" y="421" width="8" height="5"/>
+          <rect x="256" y="421" width="8" height="5"/><rect x="266" y="421" width="8" height="5"/>
+          <rect x="276" y="421" width="8" height="5"/><rect x="286" y="421" width="8" height="5"/>
+          <rect x="296" y="421" width="8" height="5"/><rect x="306" y="421" width="8" height="5"/>
+          <rect x="316" y="421" width="8" height="5"/><rect x="326" y="421" width="8" height="5"/>
+          <rect x="336" y="421" width="8" height="5"/><rect x="346" y="421" width="8" height="5"/>
+          <rect x="356" y="421" width="8" height="5"/><rect x="366" y="421" width="8" height="5"/>
+          <rect x="376" y="421" width="8" height="5"/><rect x="386" y="421" width="8" height="5"/>
+          <rect x="396" y="421" width="8" height="5"/>
+        </g>
+        <!-- Wires -->
+        <line x1="140" y1="427" x2="138" y2="460" stroke="#ef4444" stroke-width="2" opacity="0.7" stroke-linecap="round"/>
+        <line x1="150" y1="427" x2="152" y2="463" stroke="#3b82f6" stroke-width="2" opacity="0.7" stroke-linecap="round"/>
+        <line x1="160" y1="427" x2="158" y2="456" stroke="#10b981" stroke-width="2" opacity="0.7" stroke-linecap="round"/>
+        <line x1="170" y1="427" x2="172" y2="465" stroke="#f59e0b" stroke-width="2" opacity="0.7" stroke-linecap="round"/>
+        <line x1="180" y1="427" x2="179" y2="458" stroke="#e2e8f0" stroke-width="2" opacity="0.45" stroke-linecap="round"/>
+        <line x1="250" y1="427" x2="248" y2="460" stroke="#ef4444" stroke-width="2" opacity="0.7" stroke-linecap="round"/>
+        <line x1="260" y1="427" x2="262" y2="464" stroke="#3b82f6" stroke-width="2" opacity="0.7" stroke-linecap="round"/>
+        <line x1="270" y1="427" x2="269" y2="456" stroke="#10b981" stroke-width="2" opacity="0.7" stroke-linecap="round"/>
+        <line x1="370" y1="427" x2="368" y2="460" stroke="#f59e0b" stroke-width="2" opacity="0.7" stroke-linecap="round"/>
+        <line x1="380" y1="427" x2="381" y2="464" stroke="#ef4444" stroke-width="2" opacity="0.7" stroke-linecap="round"/>
+        <line x1="390" y1="427" x2="389" y2="456" stroke="#3b82f6" stroke-width="2" opacity="0.7" stroke-linecap="round"/>
+
+        <!-- Floor reflection -->
+        <rect x="118" y="423" width="282" height="55" fill="url(#floorGrad)" opacity="0.45"/>
+
+        <!-- DATA NETWORK NODES (left) -->
+        <line x1="36" y1="178" x2="118" y2="178" stroke="#10b981" stroke-width="0.8" stroke-opacity="0.3" stroke-dasharray="4 3"/>
+        <rect x="14" y="166" width="26" height="16" rx="2" fill="#0d1f30" stroke="#1e3a5f" stroke-width="0.8"/>
+        <text x="27" y="177" font-family="monospace" font-size="5.5" fill="#10b981" text-anchor="middle">PLC</text>
+        <circle cx="40" cy="178" r="3" fill="#34d399">
+          <animate attributeName="cx" values="40;118" dur="2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;1;1;0" dur="2s" repeatCount="indefinite"/>
+        </circle>
+
+        <line x1="36" y1="260" x2="118" y2="260" stroke="#10b981" stroke-width="0.8" stroke-opacity="0.3" stroke-dasharray="4 3"/>
+        <rect x="14" y="248" width="26" height="16" rx="2" fill="#0d1f30" stroke="#1e3a5f" stroke-width="0.8"/>
+        <text x="27" y="259" font-family="monospace" font-size="5.5" fill="#10b981" text-anchor="middle">HMI</text>
+        <circle cx="40" cy="260" r="3" fill="#34d399">
+          <animate attributeName="cx" values="40;118" dur="2.8s" repeatCount="indefinite" begin="0.9s"/>
+          <animate attributeName="opacity" values="0;1;1;0" dur="2.8s" repeatCount="indefinite" begin="0.9s"/>
+        </circle>
+
+        <!-- DATA NETWORK NODES (right) -->
+        <line x1="400" y1="200" x2="484" y2="200" stroke="#10b981" stroke-width="0.8" stroke-opacity="0.3" stroke-dasharray="4 3"/>
+        <rect x="480" y="188" width="32" height="16" rx="2" fill="#0d1f30" stroke="#1e3a5f" stroke-width="0.8"/>
+        <text x="496" y="199" font-family="monospace" font-size="5.5" fill="#10b981" text-anchor="middle">SCADA</text>
+        <circle cx="480" cy="200" r="3" fill="#34d399">
+          <animate attributeName="cx" values="480;402" dur="2.2s" repeatCount="indefinite" begin="0.4s"/>
+          <animate attributeName="opacity" values="0;1;1;0" dur="2.2s" repeatCount="indefinite" begin="0.4s"/>
+        </circle>
+
+        <line x1="400" y1="310" x2="484" y2="310" stroke="#10b981" stroke-width="0.8" stroke-opacity="0.3" stroke-dasharray="4 3"/>
+        <rect x="480" y="298" width="32" height="16" rx="2" fill="#0d1f30" stroke="#1e3a5f" stroke-width="0.8"/>
+        <text x="496" y="309" font-family="monospace" font-size="5.5" fill="#10b981" text-anchor="middle">IoT</text>
+        <circle cx="480" cy="310" r="3" fill="#34d399">
+          <animate attributeName="cx" values="480;402" dur="3.4s" repeatCount="indefinite" begin="1.5s"/>
+          <animate attributeName="opacity" values="0;1;1;0" dur="3.4s" repeatCount="indefinite" begin="1.5s"/>
+        </circle>
+
+        <!-- HUD scan line -->
+        <rect x="0" y="0" width="520" height="2.5" fill="#10b981" opacity="0">
+          <animateTransform attributeName="transform" type="translate" from="0,0" to="0,520" dur="5s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;0.16;0.16;0" dur="5s" repeatCount="indefinite"/>
+        </rect>
+
+        <!-- LIVE badge -->
+        <rect x="18" y="18" width="90" height="18" rx="3" fill="#001a0d" stroke="#10b981" stroke-width="0.7"/>
+        <circle cx="29" cy="27" r="3.5" fill="#10b981">
+          <animate attributeName="opacity" values="1;0.15;1" dur="1.4s" repeatCount="indefinite"/>
+        </circle>
+        <text x="37" y="31" font-family="monospace" font-size="8" fill="#10b981" letter-spacing="0.5">LIVE SYSTEM</text>
+
+        <!-- Ping rings -->
+        <circle cx="490" cy="30" r="5" fill="#10b981" filter="url(#softGlow)"/>
+        <circle cx="490" cy="30" r="5" fill="none" stroke="#10b981" stroke-width="1">
+          <animate attributeName="r" values="5;22" dur="2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.8;0" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="490" cy="30" r="5" fill="none" stroke="#10b981" stroke-width="1">
+          <animate attributeName="r" values="5;22" dur="2s" repeatCount="indefinite" begin="0.8s"/>
+          <animate attributeName="opacity" values="0.8;0" dur="2s" repeatCount="indefinite" begin="0.8s"/>
+        </circle>
+
+        <!-- Corner brackets -->
+        <g stroke="#10b981" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.55">
+          <path d="M8,8 L8,28 M8,8 L28,8"/>
+          <path d="M512,8 L512,28 M512,8 L492,8"/>
+          <path d="M8,512 L8,492 M8,512 L28,512"/>
+          <path d="M512,512 L512,492 M512,512 L492,512"/>
+        </g>
+
+        <!-- Caption bar -->
+        <rect x="0" y="497" width="520" height="23" fill="#000" opacity="0.55"/>
+        <text x="260" y="513" font-family="monospace" font-size="7.5" fill="#10b981" text-anchor="middle" opacity="0.7" letter-spacing="1">POWER TECH CONTROLS — INDUSTRIAL AUTOMATION SYSTEMS</text>
+      </svg>
+
+            <!-- HUD frame borders -->
+      <div class="hud-frame-bounds"></div>
+    </div>
+  </div>
+</section>
+
+<section class="stsec">
+  <div class="stcard">
+    <div class="stnum animate-stat" data-target="22" data-suffix="+">0+</div>
+    <div class="stlbl">Years Experience</div>
+  </div>
+  <div class="stcard">
+    <div class="stnum animate-stat" data-target="1450" data-suffix="+">0+</div>
+    <div class="stlbl">Panels Commissioned</div>
+  </div>
+  <div class="stcard">
+    <div class="stnum">
+      <span class="animate-stat" data-target="350" data-suffix="+">0+</span>
+    </div>
+    <div class="stlbl">Enterprise Clients</div>
+  </div>
+  <div class="stcard">
+    <div class="stnum animate-stat" data-target="99.8" data-suffix="%">0%</div>
+    <div class="stlbl">System Uptime SLA</div>
+  </div>
+</section>
+
+<!-- TRUSTED MARKET TITANS SECTION -->
+<section class="tmsec">
+  <div class="tm-inner">
+    <div class="ssub" style="margin-bottom:8px;">// Trusted By Industry Leaders</div>
+    <h2 class="shead tm-title">Trusted Market Titans</h2>
+    <p class="tm-desc">Global manufacturing conglomerates and industry leaders trust Power Tech Controls for mission-critical automation infrastructure.</p>
+    <div class="tm-logo-strip">
+      <div class="tm-logo-track" id="logoTrack">
+
+        <!-- ===== SET 1 ===== -->
+
+        <!-- Power Tech Controls (highlight) -->
+        <div class="tm-logo-item tm-highlight">
+          <svg width="120" height="36" viewBox="0 0 120 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="10" width="16" height="16" rx="2" fill="#10b981"/>
+            <rect x="4" y="14" width="8" height="8" rx="1" fill="#0f172a"/>
+            <text x="22" y="24" font-family="'Bebas Neue', sans-serif" font-size="16" fill="rgba(255,255,255,0.85)" letter-spacing="1">POWERTECH</text>
+          </svg>
+        </div>
+
+        <!-- Siemens -->
+        <div class="tm-logo-item">
+          <svg width="110" height="36" viewBox="0 0 110 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="4" y="26" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="rgba(255,255,255,0.7)" letter-spacing="-0.5">Siemens</text>
+          </svg>
+        </div>
+
+        <!-- ABB -->
+        <div class="tm-logo-item">
+          <svg width="80" height="36" viewBox="0 0 80 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="4" width="30" height="28" rx="2" fill="#cc0000" opacity="0.85"/>
+            <text x="5" y="26" font-family="Arial, sans-serif" font-size="20" font-weight="900" fill="white" letter-spacing="1">ABB</text>
+            <text x="38" y="16" font-family="Arial, sans-serif" font-size="8" fill="rgba(255,255,255,0.5)" letter-spacing="0.5">GROUP</text>
+          </svg>
+        </div>
+
+        <!-- Schneider Electric -->
+        <div class="tm-logo-item">
+          <svg width="130" height="36" viewBox="0 0 130 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="8" width="20" height="20" rx="10" fill="#3dcd58" opacity="0.9"/>
+            <text x="28" y="19" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="rgba(255,255,255,0.75)">SCHNEIDER</text>
+            <text x="28" y="30" font-family="Arial, sans-serif" font-size="9" fill="rgba(255,255,255,0.5)" letter-spacing="0.5">ELECTRIC</text>
+          </svg>
+        </div>
+
+        <!-- Rockwell Automation -->
+        <div class="tm-logo-item">
+          <svg width="130" height="36" viewBox="0 0 130 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="6" width="24" height="24" rx="3" fill="#cc0000" opacity="0.85"/>
+            <text x="5" y="23" font-family="Arial, sans-serif" font-size="16" font-weight="900" fill="white">R</text>
+            <text x="32" y="19" font-family="Arial, sans-serif" font-size="9" font-weight="700" fill="rgba(255,255,255,0.75)">ROCKWELL</text>
+            <text x="32" y="30" font-family="Arial, sans-serif" font-size="8" fill="rgba(255,255,255,0.5)" letter-spacing="0.3">AUTOMATION</text>
+          </svg>
+        </div>
+
+        <!-- Honeywell -->
+        <div class="tm-logo-item">
+          <svg width="120" height="36" viewBox="0 0 120 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="18" r="12" fill="none" stroke="#ff0000" stroke-width="2.5" opacity="0.8"/>
+            <circle cx="16" cy="18" r="6" fill="#ff0000" opacity="0.8"/>
+            <text x="34" y="23" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="rgba(255,255,255,0.75)" letter-spacing="0.5">HONEYWELL</text>
+          </svg>
+        </div>
+
+        <!-- Emerson -->
+        <div class="tm-logo-item">
+          <svg width="110" height="36" viewBox="0 0 110 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4,18 Q18,4 32,18 Q18,32 4,18Z" fill="#0064a6" opacity="0.9"/>
+            <text x="38" y="23" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="rgba(255,255,255,0.75)" letter-spacing="0.5">EMERSON</text>
+          </svg>
+        </div>
+
+        <!-- Mitsubishi Electric -->
+        <div class="tm-logo-item">
+          <svg width="130" height="36" viewBox="0 0 130 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- 3 diamonds icon -->
+            <rect x="2" y="10" width="10" height="10" rx="1" transform="rotate(45 7 15)" fill="#cc0000" opacity="0.9"/>
+            <rect x="14" y="10" width="10" height="10" rx="1" transform="rotate(45 19 15)" fill="#cc0000" opacity="0.9"/>
+            <rect x="8" y="18" width="10" height="10" rx="1" transform="rotate(45 13 23)" fill="#cc0000" opacity="0.9"/>
+            <text x="34" y="17" font-family="Arial, sans-serif" font-size="8" font-weight="700" fill="rgba(255,255,255,0.75)" letter-spacing="0.3">MITSUBISHI</text>
+            <text x="34" y="28" font-family="Arial, sans-serif" font-size="8" fill="rgba(255,255,255,0.5)" letter-spacing="0.3">ELECTRIC</text>
+          </svg>
+        </div>
+
+        <!-- Yokogawa -->
+        <div class="tm-logo-item">
+          <svg width="120" height="36" viewBox="0 0 120 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="6" width="20" height="24" rx="2" fill="#00538c" opacity="0.9"/>
+            <text x="5" y="23" font-family="Arial, sans-serif" font-size="14" font-weight="900" fill="white">Y</text>
+            <text x="28" y="23" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="rgba(255,255,255,0.75)">YOKOGAWA</text>
+          </svg>
+        </div>
+
+        <!-- ===== SET 2 (seamless duplicate) ===== -->
+
+        <div class="tm-logo-item tm-highlight">
+          <svg width="120" height="36" viewBox="0 0 120 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="10" width="16" height="16" rx="2" fill="#10b981"/>
+            <rect x="4" y="14" width="8" height="8" rx="1" fill="#0f172a"/>
+            <text x="22" y="24" font-family="'Bebas Neue', sans-serif" font-size="16" fill="rgba(255,255,255,0.85)" letter-spacing="1">POWERTECH</text>
+          </svg>
+        </div>
+
+        <div class="tm-logo-item">
+          <svg width="110" height="36" viewBox="0 0 110 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="4" y="26" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="rgba(255,255,255,0.7)" letter-spacing="-0.5">Siemens</text>
+          </svg>
+        </div>
+
+        <div class="tm-logo-item">
+          <svg width="80" height="36" viewBox="0 0 80 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="4" width="30" height="28" rx="2" fill="#cc0000" opacity="0.85"/>
+            <text x="5" y="26" font-family="Arial, sans-serif" font-size="20" font-weight="900" fill="white" letter-spacing="1">ABB</text>
+            <text x="38" y="16" font-family="Arial, sans-serif" font-size="8" fill="rgba(255,255,255,0.5)" letter-spacing="0.5">GROUP</text>
+          </svg>
+        </div>
+
+        <div class="tm-logo-item">
+          <svg width="130" height="36" viewBox="0 0 130 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="8" width="20" height="20" rx="10" fill="#3dcd58" opacity="0.9"/>
+            <text x="28" y="19" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="rgba(255,255,255,0.75)">SCHNEIDER</text>
+            <text x="28" y="30" font-family="Arial, sans-serif" font-size="9" fill="rgba(255,255,255,0.5)" letter-spacing="0.5">ELECTRIC</text>
+          </svg>
+        </div>
+
+        <div class="tm-logo-item">
+          <svg width="130" height="36" viewBox="0 0 130 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="6" width="24" height="24" rx="3" fill="#cc0000" opacity="0.85"/>
+            <text x="5" y="23" font-family="Arial, sans-serif" font-size="16" font-weight="900" fill="white">R</text>
+            <text x="32" y="19" font-family="Arial, sans-serif" font-size="9" font-weight="700" fill="rgba(255,255,255,0.75)">ROCKWELL</text>
+            <text x="32" y="30" font-family="Arial, sans-serif" font-size="8" fill="rgba(255,255,255,0.5)" letter-spacing="0.3">AUTOMATION</text>
+          </svg>
+        </div>
+
+        <div class="tm-logo-item">
+          <svg width="120" height="36" viewBox="0 0 120 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="18" r="12" fill="none" stroke="#ff0000" stroke-width="2.5" opacity="0.8"/>
+            <circle cx="16" cy="18" r="6" fill="#ff0000" opacity="0.8"/>
+            <text x="34" y="23" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="rgba(255,255,255,0.75)" letter-spacing="0.5">HONEYWELL</text>
+          </svg>
+        </div>
+
+        <div class="tm-logo-item">
+          <svg width="110" height="36" viewBox="0 0 110 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4,18 Q18,4 32,18 Q18,32 4,18Z" fill="#0064a6" opacity="0.9"/>
+            <text x="38" y="23" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="rgba(255,255,255,0.75)" letter-spacing="0.5">EMERSON</text>
+          </svg>
+        </div>
+
+        <div class="tm-logo-item">
+          <svg width="130" height="36" viewBox="0 0 130 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="10" width="10" height="10" rx="1" transform="rotate(45 7 15)" fill="#cc0000" opacity="0.9"/>
+            <rect x="14" y="10" width="10" height="10" rx="1" transform="rotate(45 19 15)" fill="#cc0000" opacity="0.9"/>
+            <rect x="8" y="18" width="10" height="10" rx="1" transform="rotate(45 13 23)" fill="#cc0000" opacity="0.9"/>
+            <text x="34" y="17" font-family="Arial, sans-serif" font-size="8" font-weight="700" fill="rgba(255,255,255,0.75)" letter-spacing="0.3">MITSUBISHI</text>
+            <text x="34" y="28" font-family="Arial, sans-serif" font-size="8" fill="rgba(255,255,255,0.5)" letter-spacing="0.3">ELECTRIC</text>
+          </svg>
+        </div>
+
+        <div class="tm-logo-item">
+          <svg width="120" height="36" viewBox="0 0 120 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="6" width="20" height="24" rx="2" fill="#00538c" opacity="0.9"/>
+            <text x="5" y="23" font-family="Arial, sans-serif" font-size="14" font-weight="900" fill="white">Y</text>
+            <text x="28" y="23" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="rgba(255,255,255,0.75)">YOKOGAWA</text>
+          </svg>
+        </div>
+
+      </div>
+    </div>
+    <div class="tm-cards rv">
+      <div class="tmcard">
+        <div class="tmcard-logo">
+          <svg width="160" height="44" viewBox="0 0 160 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="12" width="20" height="20" rx="3" fill="#10b981"/>
+            <rect x="5" y="17" width="10" height="10" rx="1" fill="#0f172a"/>
+            <text x="28" y="31" font-family="'Bebas Neue', Arial, sans-serif" font-size="22" fill="white" letter-spacing="1.5">POWERTECH</text>
+            <text x="28" y="42" font-family="monospace" font-size="8" fill="#10b981" letter-spacing="2">CONTROLS</text>
+          </svg>
+        </div>
+        <div class="tmcard-body">
+          <div class="tmcard-tag">Official Technology Partner</div>
+          <div class="tmcard-text">Certified system integrator delivering end-to-end automation for large-scale manufacturing environments across India and Southeast Asia.</div>
+        </div>
+      </div>
+      <div class="tmcard">
+        <div class="tmcard-num">350<span style="color:var(--orange)">+</span></div>
+        <div class="tmcard-tag">Enterprise Clients Served</div>
+        <div class="tmcard-text">From automotive OEMs to pharmaceutical batch processing lines — trusted by India's largest conglomerates.</div>
+      </div>
+      <div class="tmcard">
+        <div class="tmcard-num">22<span style="color:var(--orange)">+</span></div>
+        <div class="tmcard-tag">Years of Industry Presence</div>
+        <div class="tmcard-text">Established in 2003, we've built our reputation on zero-compromise engineering and on-time delivery milestones.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="capabilities" class="csec">
+  <div class="ssub">// What We Engineer</div>
+  <h2 class="shead">Full-Scale System Integration</h2>
+  <div class="grid-c">
+    
+    <div class="ccard rv">
+      <div class="ccard-img-bg" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=600');"></div>
+      <div class="ccard-content">
+        <div class="cic">01 // ARCHITECTURE</div>
+        <h3 class="cttl">PLC / SCADA Architecture</h3>
+        <p class="cdsc">Customized logic structures built on Siemens, Rockwell, and Schneider platforms mapped to granular high-availability data visualization panels.</p>
+      </div>
+    </div>
+
+    <div class="ccard rv">
+      <div class="ccard-img-bg" style="background-image: url('https://images.unsplash.com/photo-1622126909240-d668fc78cf05?auto=format&fit=crop&q=80&w=600');"></div>
+      <div class="ccard-content">
+        <div class="cic">02 // FABRICATION</div>
+        <h3 class="cttl">Control Panel Fabrication</h3>
+        <p class="cdsc">CPRI-tested layout schemes for precise drive synchronization, intelligent power management distributions, and smart low-draw distribution panels.</p>
+      </div>
+    </div>
+
+    <div class="ccard rv">
+      <div class="ccard-img-bg" style="background-image: url('https://images.unsplash.com/photo-1616401784845-180882ba9ba8?auto=format&fit=crop&q=80&w=600');"></div>
+      <div class="ccard-content">
+        <div class="cic">03 // INDUSTRY 4.0</div>
+        <h3 class="cttl">Industry 4.0 IoT Deployments</h3>
+        <p class="cdsc">Edge-node communication gateways linked directly to cloud processing units providing asset performance health data instantaneously.</p>
+      </div>
+    </div>
+
+    <div class="ccard rv">
+      <div class="ccard-img-bg" style="background-image: url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&q=80&w=600');"></div>
+      <div class="ccard-content">
+        <div class="cic">04 // DRIVE ECOSYSTEMS</div>
+        <h3 class="cttl">Variable Speed Drive Systems</h3>
+        <p class="cdsc">Multi-axis operational control configurations calibrated precisely for heavy material handling, extrusion elements, and high-velocity pump groups.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="values" class="vsec">
+  <div class="vleft rvl">
+    <div class="ssub">// Execution Benchmarks</div>
+    <h2 class="shead">Why Industry Leaders Select Us</h2>
+    <p class="cdsc" style="margin-top:20px; color: var(--smoke);">We approach modern manufacturing challenges with absolute mathematical precision and highly standardized operational guidelines.</p>
+  </div>
+  <div class="vright rv">
+    <div class="vrow">
+      <div class="vnum">01</div>
+      <div class="vtxt">Component builds feature fully certified ISO 9001 and CE execution compliance parameters.</div>
+    </div>
+    <div class="vrow">
+      <div class="vnum">02</div>
+      <div class="vtxt">Comprehensive internal design loops including deep simulation stresses before real environment builds.</div>
+    </div>
+    <div class="vrow">
+      <div class="vnum">03</div>
+      <div class="vtxt">Rapid field response loops ensuring absolute optimization continuity across operational pipelines.</div>
+    </div>
+  </div>
+</section>
+
+<section id="products" class="psec">
+  <div class="ssub">// Systems Procurement</div>
+  <h2 class="shead">Production-Ready Control Hardware</h2>
+  
+  <div class="pnav">
+    <button class="pntab act">All Assemblies</button>
+    <button class="pntab">PLC Cabinets</button>
+    <button class="pntab">VFD Solutions</button>
+    <button class="pntab">Edge Hardware</button>
+  </div>
+
+  <div class="pgrid">
+    <div class="pcard rv">
+      <div class="pimg-container">
+        <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&q=80&w=600" alt="Advanced PLC Control Cabinet System" class="pimg-real">
+      </div>
+      <div class="pbody">
+        <div class="ptag">Programmable Control</div>
+        <h3 class="pttl">Advanced PLC Control Panel</h3>
+        <p class="pdsc">High-density visual terminal housings featuring modular expansion nodes ready for intensive production processes.</p>
+        <ul class="pitems">
+          <li>Siemens S7-1500 Controller Ready</li>
+          <li>Full Profinet System Topology</li>
+          <li>Integrated 10-inch Touch Interface</li>
+        </ul>
+        <a href="#contact" class="pbtn">Request System Design Specs &rarr;</a>
+      </div>
+    </div>
+
+    <div class="pcard rv">
+      <div class="pimg-container">
+        <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&q=80&w=600" alt="Variable Frequency Motor Control Array" class="pimg-real">
+      </div>
+      <div class="pbody">
+        <div class="ptag">Drive Systems</div>
+        <h3 class="pttl">Intelligent VFD Control Array</h3>
+        <p class="pdsc">Thermal-managed array frameworks engineered to govern multi-horsepower configurations with absolute harmonic protection profiles.</p>
+        <ul class="pitems">
+          <li>ABB ACS880 Drive Core Integration</li>
+          <li>Built-in Active Harmonic Filters</li>
+          <li>Forced-Air Dual Fan Extraction Housings</li>
+        </ul>
+        <a href="#contact" class="pbtn">Request System Design Specs &rarr;</a>
+      </div>
+    </div>
+
+    <div class="pcard rv">
+      <div class="pimg-container">
+        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80&w=600" alt="Industrial Data Network Edge Hardware Node" class="pimg-real">
+      </div>
+      <div class="pbody">
+        <div class="ptag">Edge Computing</div>
+        <h3 class="pttl">Industrial IoT Node Gateway</h3>
+        <p class="pdsc">Heavy IP65 enclosures managing dense field operational protocol distributions back up securely to local enterprise storage nodes.</p>
+        <ul class="pitems">
+          <li>Modbus RTU to MQTT Conversions</li>
+          <li>Hardware Encrypted Secure Handshake</li>
+          <li>Dual SIM Failover Networking Arrays</li>
+        </ul>
+        <a href="#contact" class="pbtn">Request System Design Specs &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="gsec">
+  <div class="ssub">// Plant Realizations</div>
+  <h2 class="shead">Live Operational Sites</h2>
+  <div class="ggrid">
+    <div class="gitem rv">
+      <div class="gitem-bg" style="background-image:url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=400')"></div>
+      <div class="gcat">Automotive Assembly</div>
+      <h3 class="gttl">SCADA Tracking Cluster</h3>
+    </div>
+    <div class="gitem rv">
+      <div class="gitem-bg" style="background-image:url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&q=80&w=400')"></div>
+      <div class="gcat">Control Panel Fabrication</div>
+      <h3 class="gttl">Control Panel Fabrication</h3>
+    </div>
+    <div class="gitem rv">
+      <div class="gitem-bg" style="background-image:url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&q=80&w=400')"></div>
+      <div class="gcat">Water Treatment Plant</div>
+      <h3 class="gttl">Synchronized Drive Array</h3>
+    </div>
+    <div class="gitem rv">
+      <div class="gitem-bg" style="background-image:url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&q=80&w=400')"></div>
+      <div class="gcat">Energy Infrastructure</div>
+      <h3 class="gttl">Grid Interface Distribution</h3>
+    </div>
+  </div>
+</section>
+
+<div id="contact" class="c-map-container">
+  <section class="ctsec">
+    <div class="ssub">// Project Consultation</div>
+    <h2 class="shead" style="margin-bottom:48px;">Let's Build Together</h2>
+    
+    <form id="contactForm" onsubmit="event.preventDefault(); alert('Transmission Received. Our engineering branch will contact you shortly.');">
+      <div class="form-g">
+        <div class="f-field">
+          <label>Engineer Full Name</label>
+          <input type="text" required placeholder="e.g., Rajesh Kumar">
+        </div>
+        <div class="f-field">
+          <label>Corporate Mail Domain</label>
+          <input type="email" required placeholder="e.g., name@company.com">
+        </div>
+      </div>
+      <div class="form-g">
+        <div class="f-field">
+          <label>Organization Contact Line</label>
+          <input type="tel" required placeholder="e.g., +91 98400 12345">
+        </div>
+        <div class="f-field">
+          <label>Core Area of Requirement</label>
+          <input type="text" placeholder="e.g., PLC Upgrade, Panel Build">
+        </div>
+      </div>
+      <div class="form-g">
+        <div class="f-field f-full">
+          <label>Operational Project Specifications</label>
+          <textarea rows="5" required placeholder="Detail your exact system load specs, hardware preference constraints, or runtime milestones..."></textarea>
+        </div>
+      </div>
+      <button type="submit" class="btn-p" style="border:none; width:100%; text-align:center;">Transmit Parameters to Engineering Team</button>
+    </form>
+  </section>
+
+  <section id="map-section" class="msec">
+    <div class="map-placeholder">
+      <div class="m-card rv">
+        <h3 class="m-ttl">Headquarters Location</h3>
+        <div class="m-line"><strong>Street:</strong>No. 14, Industrial Estate, Guindy, Chennai, TN 600032</div>
+        <div class="m-line"><strong>Inquiries:</strong>eng@powertechcontrols.in</div>
+        <div class="m-line"><strong>Hotline:</strong>+91 44 2250 9988</div>
+        <div class="m-line"><strong>Hours:</strong>08:30 - 18:00 (IST) | Mon - Sat</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fgrid">
+    <div>
+      <a href="#" class="logo">
+        <img src="https://powertechcontrols.tieupsolutions.com/assets/images/logo.png" alt="Power Tech Controls " style="height:44px; width:auto; object-fit:contain;">
+      </a>
+      <p class="fdesc">Engineering ultra-reliable industrial automation and robust electronic panel infrastructure since 2003.</p>
+    </div>
+    <div>
+      <div class="fct">Core Systems</div>
+      <ul class="flinks">
+        <li><a href="#capabilities">PLC Panels</a></li>
+        <li><a href="#capabilities">SCADA Networks</a></li>
+        <li><a href="#capabilities">VFD Cabinets</a></li>
+        <li><a href="#products">IoT Gateways</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fct">Company</div>
+      <ul class="flinks">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#gallery">Our Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#map-section">Find Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbot">
+    <div class="fcopy">© 2026 <span>Power Tech Controls</span>. All rights reserved. Chennai, India.</div>
+    <div class="cbadges">
+      <div class="cbadge">ISO 9001</div>
+      <div class="cbadge">CE Mark</div>
+      <div class="cbadge">BIS Certified</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Custom precision cursor engine
+const cur=document.getElementById('cur');
+document.addEventListener('mousemove',e=>{
+  cur.style.left=e.clientX+'px';
+  cur.style.top=e.clientY+'px';
+});
+document.querySelectorAll('a,button,.ic,.tc,.tmcard,.sc2,.pc,.wi,.hero-image-container,.ccard,.pcard').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur.classList.add('g'));
+  el.addEventListener('mouseleave',()=>cur.classList.remove('g'));
+});
+
+// Navigation scroll styling adjustment
+window.addEventListener('scroll',()=>{
+  document.getElementById('nb').classList.toggle('sc',window.scrollY>40);
+});
+
+// Dynamic viewport scroll lookahead trigger
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting)e.target.classList.add('vis');
+  });
+},{threshold:0.08});
+document.querySelectorAll('.rv,.rvl').forEach(el=>obs.observe(el));
+
+// --- DYNAMIC METRICS TICKER COUNT-UP ENGINE ---
+const animateStats = () => {
+  const statsElements = document.querySelectorAll('.animate-stat');
+  
+  const statsObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const targetValue = parseFloat(el.getAttribute('data-target'));
+        const suffix = el.getAttribute('data-suffix') || '';
+        const isDecimal = targetValue % 1 !== 0;
+        
+        let startTime = null;
+        const duration = 2000;
+        
+        const runCounter = (currentTime) => {
+          if (!startTime) startTime = currentTime;
+          const timeElapsed = currentTime - startTime;
+          const progress = Math.min(timeElapsed / duration, 1);
+          
+          const easeProgress = progress * (2 - progress);
+          const currentValue = easeProgress * targetValue;
+          
+          if (isDecimal) {
+            el.innerText = currentValue.toFixed(1) + suffix;
+          } else {
+            el.innerText = Math.floor(currentValue).toLocaleString('en-US') + suffix;
+          }
+          
+          if (progress < 1) {
+            requestAnimationFrame(runCounter);
+          }
+        };
+        
+        requestAnimationFrame(runCounter);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.1 });
+  
+  statsElements.forEach(stat => statsObserver.observe(stat));
+};
+
+document.addEventListener('DOMContentLoaded', animateStats);
+</script>
+</body>
+</html>
